@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  width: min(100% - 2rem, 56rem);
+  margin-inline: auto;
+  padding-top: 1rem;
+}
+
+.ticket {
+  display: flex;
+  align-items: stretch;
+  border-radius: 0.5rem;
+  background: var(--ticket);
+  color: var(--ticket-ink);
+  // Muescas de la línea de corte
+  mask:
+    radial-gradient(circle 0.5rem at calc(100% - 10rem) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle 0.5rem at calc(100% - 10rem) 100%, #0000 98%, #000) bottom / 100% 51%
+      no-repeat;
+
+  button {
+    width: 10rem;
+    border: 0;
+    border-left: 2px dashed #2b241380;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline-color: var(--ticket-ink);
+      outline-offset: -6px;
+    }
+  }
+}
+
+.stub {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.75rem 1rem;
+
+  strong {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  color: var(--text-soft);
+
+  strong {
+    color: var(--text);
+  }
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--line);
+
+  a {
+    padding: 0.75rem 0;
+    border-bottom: 3px solid transparent;
+    color: var(--text-soft);
+    font-weight: 600;
+    text-decoration: none;
+
+    &.active {
+      border-color: var(--ticket);
+      color: var(--text);
+    }
+  }
+}
+
+.count {
+  margin-left: 0.35rem;
+  color: var(--like);
+}
+
+main {
+  padding-block: 1.5rem;
+}

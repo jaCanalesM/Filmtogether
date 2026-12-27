@@ -1,0 +1,79 @@
+Documentación FilmTogether
+
+Descripción General 
+FilmTogether es una aplicación web colaborativa que ayuda a dos personas a decidir qué película ver. Cada participante evalúa películas mediante acciones de Like o Dislike. Cuando ambos usuarios otorgan Like a una misma película, se genera un Match y la película pasa a formar parte de una lista compartida de recomendaciones. 
+
+1. Objetivo del Proyecto 
+Desarrollar una aplicación web moderna que permita demostrar competencias profesionales en: Desarrollo Frontend con Angular. Desarrollo Backend con NestJS. Diseño y consumo de APIs REST. Modelado de bases de datos PostgreSQL. Autenticación y validaciones. Despliegue de aplicaciones en la nube. Buenas prácticas de arquitectura y documentación. 
+
+2. Problema que Resuelve 
+Elegir una película entre dos personas suele generar indecisión y largas discusiones. FilmTogether simplifica el proceso utilizando una mecánica similar a las aplicaciones de matching, permitiendo encontrar rápidamente películas que ambos usuarios desean ver. 
+
+3. Funcionalidades MVP 
+Crear una sala. Unirse a una sala mediante código. Obtener películas desde la API de TMDB. Realizar votaciones Like/Dislike. Detectar coincidencias (Match). Visualizar lista de películas aceptadas. Visualizar lista de películas rechazadas. 
+
+4. Funcionalidades Futuras 
+Chat entre participantes. Autenticación con Google. Recomendaciones inteligentes. WebSockets para tiempo real. Estadísticas de compatibilidad. Integración con plataformas de streaming. 
+
+5. Arquitectura Tecnológica 
+
+Frontend
+
+Angular 20+ 
+Angular Material 
+RxJS 
+Reactive Forms Signals 
+
+Backend 
+
+NestJS 
+Prisma
+ORM 
+JWT 
+REST API 
+
+Base de Datos 
+PostgreSQL 
+Hospedaje Neon 
+
+Infraestructura GitHub 
+Vercel (Frontend) 
+Render (Backend) 
+Neon (PostgreSQL) 
+
+6. Repositorios 
+Se utiliza un único repositorio (monorepo) con dos aplicaciones independientes: apps/frontend y apps/backend. Se mantiene la separación cliente-servidor, y reunir ambas facilita la revisión técnica por parte de reclutadores. 
+
+7. Flujo Principal de Usuario 
+1. Usuario A crea una sala. 
+2. Comparte el código con Usuario B. 
+3. Usuario B se une a la sala. 
+4. Ambos comienzan a evaluar películas. 
+5. El sistema registra Likes y Dislikes. 
+6. Cuando ambos usuarios realizan Like sobre una película, se genera un Match. 
+7. Los Matches se almacenan para futuras consultas. 
+
+8. Modelo Inicial de Datos 
+Users id, name, created_at 
+Rooms id, code, created_at 
+RoomUsers id, room_id, user_id 
+Votes id, room_id, user_id, movie_id, liked 
+Matches id, room_id, movie_id, matched_at 
+
+9. API Externa
+Se utilizará TMDB (The Movie Database) para obtener: Películas populares. Posters. Sinopsis. Géneros. Información complementaria. 
+
+10. Valor para Portafolio Profesional
+Este proyecto permite demostrar habilidades altamente valoradas para cargos Junior de Frontend, Backend o Full Stack: Arquitectura de software. Desarrollo Angular. Desarrollo NestJS. Consumo de APIs. Bases de datos relacionales. Autenticación. Despliegue en la nube. Documentación técnica. 
+
+Próximos Pasos 
+1. Crear repositorios GitHub. 
+2. Inicializar Angular y NestJS. 
+3. Configurar PostgreSQL en Neon. 
+4. Configurar Prisma. 
+5. Integrar TMDB. 
+6. Implementar salas. 
+7. Implementar sistema de votaciones.
+8. Implementar detección de Match. 
+9. Desplegar aplicación. 
+10. Documentar y publicar en portafolio. 

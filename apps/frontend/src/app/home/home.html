@@ -1,0 +1,57 @@
+<main>
+  <header>
+    <h1>FilmTogether</h1>
+    <p>Voten películas por separado. Las que les gusten a los dos aparecen como match.</p>
+  </header>
+
+  @if (session.code(); as code) {
+    <section class="resume">
+      <p>
+        Tienes abierta la sala <strong>{{ code }}</strong
+        >. Si entras en otra, no podrás volver a ella.
+      </p>
+      <a matButton="outlined" routerLink="/sala">Volver a mi sala</a>
+    </section>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <mat-button-toggle-group
+      hideSingleSelectionIndicator
+      aria-label="Qué quieres hacer"
+      [value]="mode()"
+      (change)="setMode($event.value)"
+    >
+      <mat-button-toggle value="create">Crear sala</mat-button-toggle>
+      <mat-button-toggle value="join">Tengo un código</mat-button-toggle>
+    </mat-button-toggle-group>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tu nombre</mat-label>
+      <input matInput formControlName="name" autocomplete="given-name" maxlength="30" />
+      <mat-error>Escribe tu nombre</mat-error>
+    </mat-form-field>
+
+    @if (mode() === 'join') {
+      <mat-form-field appearance="outline">
+        <mat-label>Código de la sala</mat-label>
+        <input
+          matInput
+          class="code"
+          formControlName="code"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <mat-error>El código tiene 6 letras o números</mat-error>
+      </mat-form-field>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button matButton="filled" type="submit" [disabled]="sending()">
+      {{ mode() === 'join' ? 'Unirme a la sala' : 'Crear sala' }}
+    </button>
+  </form>
+</main>

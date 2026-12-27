@@ -1,0 +1,104 @@
+@use '@angular/material' as mat;
+@use '@fontsource-variable/archivo';
+
+:root {
+  --ink: #12181d;
+  --ink-raised: #1d262d;
+  --line: #34414a;
+  --text: #eef1ee;
+  --text-soft: #a9b6bb;
+  --ticket: #f2dfb4;
+  --ticket-ink: #2b2413;
+  --like: #ff7a66;
+}
+
+html {
+  color-scheme: dark;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$orange-palette,
+        theme-type: dark,
+      ),
+      typography: 'Archivo Variable',
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      primary: var(--ticket),
+      on-primary: var(--ticket-ink),
+      surface: var(--ink),
+      on-surface: var(--text),
+      on-surface-variant: var(--text-soft),
+      outline: #6d7d86,
+      outline-variant: var(--line),
+      secondary-container: var(--line),
+      on-secondary-container: var(--text),
+      surface-variant: var(--line),
+      inverse-surface: var(--text),
+      inverse-on-surface: var(--ink),
+      inverse-primary: #8a3324,
+      surface-container-high: var(--ink-raised),
+    )
+  );
+}
+
+html {
+  @include mat.dialog-overrides(
+    (
+      container-color: var(--ink-raised),
+    )
+  );
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--ink);
+  color: var(--text);
+  font:
+    400 1rem/1.5 'Archivo Variable',
+    system-ui,
+    sans-serif;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--ticket);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ticket);
+  outline-offset: 3px;
+}
+
+.error {
+  color: #ffb4a8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,145 @@
+article {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.poster {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  height: min(48dvh, 30rem);
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--ink-raised);
+  color: var(--text-soft);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+h1 {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.35rem;
+  color: var(--text-soft);
+}
+
+.overview {
+  max-width: 62ch;
+  margin-top: 0.75rem;
+}
+
+// En móvil los botones quedan siempre al alcance del pulgar.
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  background: var(--ink);
+
+  .error,
+  .hint {
+    grid-column: 1 / -1;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    border: 2px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--ink-raised);
+    color: var(--text);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms;
+
+    &:hover {
+      border-color: var(--text-soft);
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+
+  .like {
+    border-color: var(--like);
+    background: var(--like);
+    color: #2a0a05;
+
+    &:hover {
+      border-color: var(--text);
+    }
+  }
+
+  svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .like svg {
+    fill: currentColor;
+    stroke: none;
+  }
+}
+
+.hint {
+  display: none;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.preload {
+  display: none;
+}
+
+.state {
+  display: grid;
+  gap: 1rem;
+  place-items: center;
+  padding-block: 5rem;
+  text-align: center;
+}
+
+@media (min-width: 48rem) {
+  article {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 1.5rem 2.5rem;
+  }
+
+  .poster {
+    grid-row: 1 / 3;
+    height: min(62dvh, 34rem);
+  }
+
+  .actions {
+    position: static;
+  }
+}
+
+@media (hover: hover) and (min-width: 48rem) {
+  .hint {
+    display: block;
+  }
+}

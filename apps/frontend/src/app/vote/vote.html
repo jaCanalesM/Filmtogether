@@ -1,0 +1,62 @@
+@if (movie(); as movie) {
+  <article>
+    <div class="poster">
+      @if (movie.posterUrl; as poster) {
+        <img [src]="poster" [alt]="'Póster de ' + movie.title" />
+      } @else {
+        <span>Sin póster</span>
+      }
+    </div>
+
+    <div class="info">
+      <div aria-live="polite">
+        <h1>{{ movie.title }}</h1>
+        <p class="meta">
+          @if (movie.year) {
+            <span>{{ movie.year }}</span>
+          }
+          @if (movie.genres.length) {
+            <span>{{ movie.genres.join(', ') }}</span>
+          }
+        </p>
+      </div>
+      <p class="overview">{{ movie.overview || 'Esta película no tiene sinopsis en español.' }}</p>
+    </div>
+
+    <div class="actions">
+      @if (voteError()) {
+        <p class="error" role="alert">{{ voteError() }}</p>
+      }
+      <button type="button" class="dislike" [attr.aria-disabled]="sending()" (click)="vote(false)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        No me gusta
+      </button>
+      <button type="button" class="like" [attr.aria-disabled]="sending()" (click)="vote(true)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 20.5C5 15.5 2.5 12 2.5 8.5a4.8 4.8 0 0 1 9.5-1.6 4.8 4.8 0 0 1 9.5 1.6c0 3.500-2.500 7-9.500 12z"
+          />
+        </svg>
+        Me gusta
+      </button>
+      <p class="hint">También puedes usar las flechas ← y → del teclado.</p>
+    </div>
+  </article>
+  @if (upcomingPoster(); as next) {
+    <img class="preload" [src]="next" alt="" />
+  }
+} @else if (loading()) {
+  <div class="state">
+    <mat-spinner diameter="40" aria-label="Cargando películas" />
+  </div>
+} @else if (loadError()) {
+  <div class="state">
+    <p class="error" role="alert">{{ loadError() }}</p>
+    <button matButton="outlined" type="button" (click)="load()">Reintentar</button>
+  </div>
+} @else {
+  <div class="state">
+    <h1>Ya votaste todas las películas</h1>
+    <p>Revisa en Listas cuáles les gustaron a los dos.</p>
+  </div>
+}

@@ -1,0 +1,42 @@
+<header>
+  <div class="ticket">
+    <div class="stub">
+      <span class="label">Sala</span>
+      <strong>{{ code() }}</strong>
+    </div>
+    <button type="button" (click)="copyInvite()">Copiar invitación</button>
+  </div>
+
+  <div class="status">
+    <p aria-live="polite">
+      @if (store.offline()) {
+        <span class="error">Sin conexión. Reintentando…</span>
+      } @else if (partner(); as partner) {
+        Votas con <strong>{{ partner.name }}</strong>
+      } @else if (store.room()) {
+        Falta la otra persona. Puedes ir votando.
+      }
+    </p>
+    <button matButton type="button" (click)="leave()">Salir</button>
+  </div>
+
+  <nav aria-label="Sala">
+    <a
+      routerLink="/sala"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Votar</a
+    >
+    <a routerLink="/sala/listas" routerLinkActive="active" ariaCurrentWhenActive="page">
+      Listas
+      @if (store.matches().length; as total) {
+        <span class="count">{{ total }} {{ total === 1 ? 'match' : 'matches' }}</span>
+      }
+    </a>
+  </nav>
+</header>
+
+<main>
+  <router-outlet />
+</main>
